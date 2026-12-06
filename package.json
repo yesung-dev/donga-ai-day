@@ -1,0 +1,27 @@
+{
+  "name": "arena-broadcast",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,overlay,control -c cyan,yellow,magenta \"npm run dev -w @arena/server\" \"npm run dev -w @arena/overlay\" \"npm run dev -w @arena/control\"",
+    "build": "npm run build -w @arena/overlay && npm run build -w @arena/control",
+    "start": "NODE_ENV=production npm run start -w @arena/server",
+    "test": "node --import tsx --test packages/shared/src/reducer.test.ts",
+    "typecheck": "tsc -p packages/shared --noEmit && tsc -p packages/graphics --noEmit && tsc -p apps/server --noEmit && tsc -p apps/overlay --noEmit && tsc -p apps/control --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}
